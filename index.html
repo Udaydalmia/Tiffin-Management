@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiffin Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon"> <!-- Optional: Add a favicon if you have one -->
+    <!-- Libraries for enhancements -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/push.js/1.0.12/push.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Tiffin Management</h1>
+        <p>Track daily tiffin counts and view history for personal use.</p>
+    </header>
+    <main>
+        <section id="input-section">
+            <h2>Add Daily Count</h2>
+            <label for="date-picker">Select Date:</label>
+            <input type="date" id="date-picker" required>
+            <label for="count-input">Number of Tiffins:</label>
+            <input type="number" id="count-input" placeholder="e.g., 10" min="0" required>
+            <button id="save-btn">Save Count</button>
+            <p id="feedback" class="feedback"></p> <!-- For user feedback messages -->
+        </section>
+        
+        <section id="summary-section">
+            <h2>Summary</h2>
+            <p>Total Tiffins This Month: <span id="monthly-total">0</span></p>
+            <p>Total Tiffins All Time: <span id="all-time-total">0</span></p>
+            <p>Average Tiffins This Week: <span id="weekly-average">0</span></p>
+            <p>Peak Tiffins This Month: <span id="monthly-peak">0</span></p>
+            <p>This Week vs. Last Week: <span id="week-comparison">0</span></p>
+            <button id="export-btn">Export History</button>
+        </section>
+
+        <section id="analytics-section">
+            <h2>Analytics</h2>
+            <canvas id="daily-chart"></canvas>
+            <canvas id="monthly-chart"></canvas>
+        </section>
+
+        <section id="calendar-section">
+            <h2>Calendar View</h2>
+            <div id="calendar"></div>
+        </section>
+
+        <section id="history-section">
+            <h2>History</h2>
+            <p>Click on an entry to edit or delete it.</p>
+            <ul id="history-list"></ul>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Tiffin Manager. Built for personal use.</p>
+        <button id="theme-toggle">Toggle Dark Mode</button>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
